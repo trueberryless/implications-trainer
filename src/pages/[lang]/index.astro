@@ -2,7 +2,7 @@
 import QuizView from "../../components/QuizView.astro";
 import QuizViewFallback from "../../components/QuizViewFallback.astro";
 import Base from "../../layouts/Base.astro";
-import { getLanguageFromPathname, LANGUAGES } from "../../libs/language";
+import { LANGUAGES, getLanguageFromPathname } from "../../libs/language";
 import { getTranslations } from "../../libs/translations";
 
 export function getStaticPaths() {
