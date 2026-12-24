@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+
 import quizTemplatesData from "../../../src/data/quiz-templates.json";
 
 // Type definitions based on the schema

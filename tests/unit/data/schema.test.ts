@@ -1,5 +1,5 @@
-import { describe, expect, it } from "vitest";
 import Ajv from "ajv";
+import { describe, expect, it } from "vitest";
 
 import quizTemplatesData from "../../../src/data/quiz-templates.json";
 import schema from "../../../src/data/schema.json";
