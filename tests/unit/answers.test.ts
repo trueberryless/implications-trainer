@@ -1,14 +1,17 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test } from "vitest";
 
-import { getAnswerStatus } from '../../src/libs/answers'
+import { getAnswerStatus } from "../../src/libs/answers";
 
-describe('getAnswerStatus', () => {
+describe("getAnswerStatus", () => {
   test.each([
-    [true, true, 'correct'],
-    [true, false, 'correct'],
-    [false, true, 'incorrect'],
-    [false, false, 'neutral'],
-  ] as const)('isCorrect=%s isSelected=%s is %s', (isCorrect, isSelected, expected) => {
-    expect(getAnswerStatus({ isCorrect, isSelected })).toBe(expected)
-  })
-})
+    [true, true, "correct"],
+    [true, false, "correct"],
+    [false, true, "incorrect"],
+    [false, false, "neutral"],
+  ] as const)(
+    "isCorrect=%s isSelected=%s is %s",
+    (isCorrect, isSelected, expected) => {
+      expect(getAnswerStatus({ isCorrect, isSelected })).toBe(expected);
+    }
+  );
+});
