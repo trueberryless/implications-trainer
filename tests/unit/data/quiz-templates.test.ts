@@ -27,6 +27,93 @@ interface QuizData {
   data: QuizTemplate[];
 }
 
+const VARIABLES = ["X", "Y", "Z"] as const;
+
+// Each bit of a region says whether its members belong to X, Y or Z
+const REGIONS = [0, 1, 2, 3, 4, 5, 6, 7];
+
+// Every combination of inhabited regions in which no group is empty
+const MODELS = Array.from({ length: 256 }, (_, mask) =>
+  REGIONS.filter((region) => mask & (1 << region))
+).filter((model) =>
+  VARIABLES.every((_, bit) => model.some((region) => region & (1 << bit)))
+);
+
+function holds({ object, subject, type }: Conclusion, model: number[]) {
+  const subjectBit = 1 << VARIABLES.indexOf(subject);
+  const objectBit = 1 << VARIABLES.indexOf(object);
+  const members = model.filter((region) => region & subjectBit);
+
+  switch (type) {
+    case "all": {
+      return members.every((region) => region & objectBit);
+    }
+    case "none": {
+      return members.every((region) => !(region & objectBit));
+    }
+    case "some": {
+      return members.some((region) => region & objectBit);
+    }
+    case "some_none": {
+      return members.some((region) => !(region & objectBit));
+    }
+    default: {
+      return false;
+    }
+  }
+}
+
+function getStrongestConclusions(
+  statements: Statement[],
+  first: Conclusion["subject"],
+  second: Conclusion["object"]
+): Conclusion[] {
+  const models = MODELS.filter((model) =>
+    statements.every((statement) => holds(statement, model))
+  );
+  const directions = [
+    { object: second, subject: first },
+    { object: first, subject: second },
+  ];
+  const valid = directions
+    .flatMap((direction) =>
+      (["all", "none", "some", "some_none"] as const).map(
+        (type): Conclusion => ({
+          object: direction.object,
+          subject: direction.subject,
+          type,
+        })
+      )
+    )
+    .filter((conclusion) => models.every((model) => holds(conclusion, model)));
+  const strongest = valid.filter(
+    ({ subject, type }) =>
+      !valid.some(
+        (other) =>
+          (type === "some" && other.type === "all") ||
+          (type === "some_none" &&
+            other.type === "none" &&
+            other.subject === subject)
+      )
+  );
+
+  return strongest.length > 0
+    ? strongest
+    : directions.map(({ object, subject }) => ({
+        object,
+        subject,
+        type: "unknown",
+      }));
+}
+
+// "Some" and "no" mean the same in both directions
+function getMeaningKey({ object, subject, type }: Conclusion) {
+  const isSymmetric = type === "none" || type === "some";
+  const terms = isSymmetric ? [subject, object].sort() : [subject, object];
+
+  return `${type}:${terms.join("->")}`;
+}
+
 describe("Quiz Templates Data Validation", () => {
   const { data } = quizTemplatesData as QuizData;
 
@@ -109,6 +196,26 @@ describe("Quiz Templates Data Validation", () => {
       sameSubjectTemplate!.correct.forEach((answer) => {
         expect(answer.type).toBe("some");
       });
+    });
+  });
+
+  describe("Brute Force", () => {
+    it("lists exactly the strongest conclusions of every item", () => {
+      for (const [index, { correct, statements }] of data.entries()) {
+        const [{ object, subject }] = correct as [Conclusion];
+        const conclusions = getStrongestConclusions(
+          statements,
+          subject,
+          object
+        );
+
+        expect(
+          new Set(correct.map((conclusion) => getMeaningKey(conclusion))),
+          `item ${index}`
+        ).toEqual(
+          new Set(conclusions.map((conclusion) => getMeaningKey(conclusion)))
+        );
+      }
     });
   });
 

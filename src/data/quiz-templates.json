@@ -43,10 +43,7 @@
         { "type": "none", "subject": "X", "object": "Y" },
         { "type": "all", "subject": "Y", "object": "Z" }
       ],
-      "correct": [
-        { "type": "unknown", "subject": "X", "object": "Z" },
-        { "type": "unknown", "subject": "Z", "object": "X" }
-      ]
+      "correct": [{ "type": "some_none", "subject": "Z", "object": "X" }]
     },
     {
       "statements": [
@@ -165,10 +162,7 @@
         { "type": "all", "subject": "X", "object": "Y" },
         { "type": "none", "subject": "X", "object": "Z" }
       ],
-      "correct": [
-        { "type": "unknown", "subject": "Y", "object": "Z" },
-        { "type": "unknown", "subject": "Z", "object": "Y" }
-      ]
+      "correct": [{ "type": "some_none", "subject": "Y", "object": "Z" }]
     },
     {
       "statements": [
@@ -192,10 +186,7 @@
         { "type": "none", "subject": "X", "object": "Y" },
         { "type": "all", "subject": "X", "object": "Z" }
       ],
-      "correct": [
-        { "type": "unknown", "subject": "Y", "object": "Z" },
-        { "type": "unknown", "subject": "Z", "object": "Y" }
-      ]
+      "correct": [{ "type": "some_none", "subject": "Z", "object": "Y" }]
     },
     {
       "statements": [
