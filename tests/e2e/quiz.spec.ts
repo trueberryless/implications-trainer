@@ -12,6 +12,9 @@ test.describe("single choice", () => {
       page.getByRole("heading", { level: 1, name: "Implications Trainer" })
     ).toBeVisible();
     await expect(page.locator(".statement")).toHaveCount(2);
+    await expect(
+      page.getByText("Which is the strongest conclusion?")
+    ).toBeVisible();
     await expect(page.locator("button.option-button")).toHaveCount(5);
   });
 
