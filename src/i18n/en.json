@@ -8,6 +8,7 @@
     "unknown": "None of the conclusions is correct."
   },
   "ui": {
+    "question": "Which is the strongest conclusion?",
     "statement1": "Statement 1",
     "statement2": "Statement 2",
     "newQuestion": "🔄 New Question",

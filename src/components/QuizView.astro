@@ -29,6 +29,8 @@ const quiz = generateQuiz(language);
     </div>
   </div>
 
+  <p class="question">{ui("question")}</p>
+
   <form class="quiz-form">
     <div class="options-container">
       {quiz.answers.map((answer, index) => (
@@ -270,6 +272,13 @@ const quiz = generateQuiz(language);
     padding: 2rem;
     margin-bottom: 2rem;
     backdrop-filter: blur(20px);
+  }
+
+  .question {
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.95);
+    font-weight: 600;
+    text-align: center;
   }
 
   .statement {
